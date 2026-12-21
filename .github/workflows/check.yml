@@ -1,0 +1,52 @@
+name: Check shifted reciprocal sums
+'on':
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    name: 256 prefixes and four negative controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sha256sum --check SHA256SUMS
+      - run: |
+          set -euo pipefail
+          python3 -B checks/branches.py | tee arithmetic.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: arithmetic
+          path: arithmetic.log
+          if-no-files-found: error
+  formal:
+    name: Section 3 in Lean, axiom checks and kernel replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sha256sum --check SHA256SUMS
+      - run: bash formal/ci/install-lean.sh
+      - working-directory: formal
+        run: |
+          set -euo pipefail
+          lean --version | grep -F 'version 4.36.0'
+          lake exe cache get $(awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2}
+            $1 == "public" && $2 == "import" && $3 ~ /^Mathlib\./ {print $3}' Erdos265.lean)
+          mkdir -p logs
+          lake build Erdos265 2>&1 | tee logs/build.txt
+          bash ci/check.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: lean-logs
+          path: formal/logs/*.txt
+          if-no-files-found: warn

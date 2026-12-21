@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[ItalicFont=texgyrepagella-italic.otf,BoldFont=texgyrepagella-bold.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{teal}{HTML}{006553}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Two growth thresholds for shifted reciprocal sums},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.06}\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-265-shifted-reciprocals}{\texttt{github.com/Javilop/erdos-265-shifted-reciprocals}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teal}\textsc{Erdős Problem 265}}
+\fancyhead[R]{\small\color{ink}Shifted reciprocal sums}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\hd}[1]{\par\noindent{\color{teal}\bfseries #1}\enspace}
+\newcommand{\head}[1]{\par{\Large\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\e}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\diff}{\mathbin{\backslash}}
+\newcommand{\kt}{\hyperlink{kt}{Kovač and Tao}}
+\newcommand{\cam}{\hyperlink{cam}{Cam}}
+\newcommand{\sor}{\hyperlink{sor}{Soriano}}
+\newcommand{\ep}{\hyperlink{ep}{Erdős Problem a Day}}
+\newcommand{\kit}{\hyperlink{kit}{Kitamura}}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\begin{document}
+\thispagestyle{first}
+{\small\color{teal}\bfseries NUMBER THEORY\qquad ERDŐS PROBLEM 265\par}
+\vspace{2mm}
+{\fontsize{23}{28}\selectfont\bfseries\color{ink}Two growth thresholds for\\shifted reciprocal sums\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill December 2026\par
+{\color{teal}\rule{\textwidth}{0.7pt}}
+\textbf{Abstract.} Fix $d\ge2$ distinct real shifts. We find the sharp exponential base for growth of $\log a_n$ on open sets of simultaneous reciprocal-sum targets. The base depends on whether growth is sustained or measured along a subsequence. In two dimensions the bases are $(\sqrt{13}-1)/2$ and $3/2$. We attain the first with an explicit pair of rational sums and two choices at every step. At the second base the normalized logarithms tend to zero for every expansion of almost every target, and the convergence can be arbitrarily slow. The upper bounds are metric. In particular, they give no upper bound for a prescribed rational pair.
+
+\head{1\quad Two ways to measure growth}
+For distinct $h_1,\ldots,h_d\in\R$ and a strictly increasing sequence of positive integers $(a_n)_{n\ge1}$, write
+\[
+  S_h(a)=\left(\sum_{n\ge1}\frac{1}{a_n+h_j}\right)_{1\le j\le d}.
+\]
+An \emph{expansion} of $s\in\R^d$ means $S_h(a)=s$, with denominators nonzero and sums convergent. Erdős asked how fast $a_n$ can grow when $h=(0,-1)$ and both components are rational. We give constructions with rational targets and determine the exact thresholds for sets of targets of positive Lebesgue measure.
+
+Define $\rho_d$ and $\sigma_d$ as the unique roots greater than one of
+\begin{equation}\label{bases}
+ \sum_{j=1}^{d}\rho_d^j=d+1,\qquad
+ \sum_{j=1}^{d-2}\sigma_d^j+2\sigma_d^{d-1}=d+1.
+\end{equation}
+Both left sides increase from $d$ to infinity. At $\rho_d$, the second left side falls short by $\rho_d^{d-1}(\rho_d-1)$, so $\sigma_d>\rho_d$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Number of shifts $d$ &2&3&4&5&6\\\midrule
+Sustained $\rho_d$ &1.302776&1.150911&1.091281&1.061402&1.044213\\
+Subsequence $\sigma_d$&1.500000&1.186141&1.102672&1.066227&1.046612\\\bottomrule
+\end{tabular}
+\end{center}
+\hd{Code and proofs.} The manuscript, Lean files for the two-shift construction and exact-arithmetic checks are available at \repo.
+
+\newpage
+\head{2\quad Main results and precedents}
+Use natural logarithms unless a base is indicated. Call an expansion \emph{fast} if $\sum_n a_n^{-\eta}<\infty$ for some $0<\eta<1$. This includes every sequence with $a_n\gg n^{1+\delta}$ for a fixed $\delta>0$.
+
+\hd{Theorem 1 (sustained growth).} There is a nonempty open set of targets in $\R^d$ each admitting continuum many expansions for which
+\[
+             \lim_{n\to\infty}\frac{\log a_n}{\rho_d^n}\in(0,\infty).
+\]
+For almost every $s\in\R^d$, every fast expansion of $s$ has a finite limit in $[0,\infty)$ in this display.
+
+\hd{Theorem 2 (isolated large terms).} For almost every $s\in\R^d$, every expansion of $s$ satisfies
+\[
+                          \log a_n=o(\sigma_d^n).
+\]
+There is a nonempty open set $U\subset\R^d$ such that for every $s\in U$ and every sequence $\e_n>0$ tending to zero, continuum many expansions of $s$ satisfy
+\begin{equation}\label{arb}
+  \frac{\log a_n}{\sigma_d^n}\longrightarrow0,\qquad
+  \limsup_{n\to\infty}\frac{\log a_n}{\e_n\sigma_d^n}=\infty .
+\end{equation}
+In both theorems the open sets contain rational vectors. Taking $\e_n=1/n$ in \eqref{arb} gives a single expansion beating every smaller base along a subsequence. Conversely, for $\beta\ge\rho_d$ the targets with an expansion satisfying $a_n^{1/\beta^n}\to\infty$ form a null set by Theorem 1. Such an expansion is necessarily fast.
+
+\hd{Relation to earlier work.} For consecutive shifts, \kt{} (Theorem 2.8 and Corollary 2.9) obtain interior and rational examples with $a_n^{1/\beta^n}\to\infty$ for $1<\beta<((2d+2)/(2d+1))^{1/d}$. For two shifts \ep{} gave $\beta<\sqrt{3/2}$ and \cam{} obtained every $\beta<\rho_2$. Our construction attains a positive finite normalized limit at $\rho_2$, a different endpoint assertion. It extends to analytic curves and gives the matching almost-everywhere bound.
+
+For rational pairs, \kit{} proved the base-two upper bound. \sor{} distinguished sustained growth from spikes and constructed one rational pair with spikes for every base below $3/2$. His estimates for rational targets and the metric conclusions here have different quantifiers. Our construction in Section 9 uses disjoint parity classes to allow a block of terms to be inserted far beyond the current scale without sacrificing the other $d-1$ constraints.
+
+
+\newpage
+\head{3\quad An elementary construction at the endpoint}
+Here the shifts are $0,-1$. Use $n=0,1,\ldots$ in this section only. Set
+\[
+  \rho=\frac{\sqrt{13}-1}{2},\qquad b_n=\lfloor100\rho^n\rfloor,
+       \qquad A_n=2^{-24-b_n}.
+\]
+\hd{Proposition 3.} Put $U=A_0=2^{-124}$ and $V=U^2-3U A_1$ with $A_1=2^{-154}$. There exist continuum many strictly increasing sequences of integers at least two with
+\[
+ \sum_{n\ge0}\frac1{a_n}=U,\qquad
+ \sum_{n\ge0}\frac1{a_n-1}=U+V,\qquad
+ \lim_{n\to\infty}\frac{\log a_n}{\rho^n}=100\log 2 .
+\]
+
+\hd{Proof.} Three consecutive scales $A,B,C$ satisfy
+\begin{equation}\label{scale}
+ A\le 1/4096,\quad B\le A/1024,\quad C\le B/1024,\quad 2^{20}A^3\le BC.
+\end{equation}
+Indeed, $b_{n+1}\ge b_n+10$ and $b_{n+2}+b_{n+1}\le3b_n+3$ by $\rho^2+\rho=3$. Track the residual $u$ for the first sum and $T$ for the difference between the sums. Beginning at $(U,V)$ maintain
+\begin{equation}\label{fit}
+            A\le u\le2A,\qquad \tfrac{11}4 uB\le u^2-T\le\tfrac{13}4 uB .
+\end{equation}
+Choose $z\in[5B/4,7B/4]$ with $z^2+(u-z)^2-T-3zC=0$. The left side is positive at the lower end and negative at the upper end by \eqref{scale} and \eqref{fit}. Put $t=u-z$. Either $a=\lfloor1/t\rfloor$ or $a=\lfloor1/t\rfloor-1$ gives $x=1/a$ with $0\le x-t\le4t^2$, since $t\le1/4$. Thus $y=u-x$ lies in $[B,2B]$ by $4u^2\le B/4$, and $A/2\le x\le2A$.
+
+The difference term is $g(x)=x^2/(1-x)$. Direct expansion gives
+\[
+ y^2-(T-g(x))-3yC=(x-t)\big(2(x-z)+3C\big)+\frac{x^3}{1-x}.
+\]
+The right side lies in $[0,22u^3]$ since $z\le u/2$, $t\le x\le u$, $C\le u$ and $u\le1/2$. By \eqref{scale}, $22u^3\le BC/4\le yC/4$. Hence $(y,T-g(x))$ satisfies \eqref{fit} at scales $B,C$. Both residuals tend to zero. The bounds on $x$ give strict increase and $\abs{\log_2 a_n-24-b_n}\le1$. The two choices at every step give an injection of the infinite binary sequences, as claimed.\hfill$\square$
+
+The same proof works for every pair $(u,u+T)$ satisfying \eqref{fit} at $A=A_0$, $B=A_1$. With strict inequalities this is a nonempty open set. Take $u=3A_0/2$ and $T=u^2-3uA_1$.
+
+\newpage
+\head{4\quad The analytic curve behind the two bases}
+Let $q,w$ be positive integers. Consider a real analytic map $F$ from a neighborhood of zero to $\R^q$ satisfying
+\[
+ F(0)=0,\qquad F'(x)=x^{w-1}V(x),\qquad
+ V(x)=\sum_{k\ge0}v_k x^k,\qquad \det(v_0,\ldots,v_{q-1})\ne0.
+\]
+Use denominators large enough to lie in the domain of $F(1/a)$. Let $\gamma>1$ solve
+\begin{equation}\label{gamma}
+             \sum_{j=1}^{q-1}\gamma^j+w\gamma^q=q+w.
+\end{equation}
+\hd{Curve lemma.} For the sums $\sum_n F(1/a_n)$, the construction and convergence conclusion of Theorem 1 hold with base $\gamma$. The construction can be restricted to odd denominators. For $w\ge2$ the convergence conclusion applies to every expansion. For $w=1$ it applies to fast expansions.
+
+\hd{The determinant.} Near the origin,
+\begin{equation}\label{det}
+ \det(V(t_1),\ldots,V(t_q))=B(t)\prod_{1\le i<j\le q}(t_j-t_i)
+\end{equation}
+where $B$ is analytic and $B(0)=\det(v_0,\ldots,v_{q-1})$. Indeed, alternation gives a zero on each diagonal. Divide by the corresponding linear factors successively, retaining vanishing on the other diagonals by continuity. The first possible total degree comes from the powers $0,\ldots,q-1$ and gives the stated constant. The same argument applies to $(F(t),t^{w+q})$ in dimension $q+1$ since the new last component of the derivative after division by $t^{w-1}$ is $(w+q)t^q$.
+
+\hd{Two applications.} For Theorem 1 take $F_j(x)=x/(1+h_jx)$, $q=d$, $w=1$. The derivative coefficients in degree $k$ have entries $(k+1)(-h_j)^k$. Their determinant is a nonzero multiple of a Vandermonde determinant.
+
+For Theorem 2 take the map
+\[
+   G(x)=\big(F_1(x)-F_d(x),\ldots,F_{d-1}(x)-F_d(x)\big).
+\]
+Here $q=d-1$, $w=2$. Subtract the last row of the previous coefficient matrix from all the others and expand along the constant column. This proves the required independence after division by $x$. Equation \eqref{gamma} gives $\rho_d$ and $\sigma_d$, respectively.
+
+A finite prefix only translates the target and shifts the indexing by a constant. There are countably many prefixes. Thus restricting the arguments to a fixed sufficiently small neighborhood of zero preserves the stated metric conclusions.
+
+\newpage
+\head{5\quad Rounding one coordinate at a time}
+Write $\delta=1/(8q)$ and fix $L\ge2$, to be chosen large. Use positive states $x=(x_1,\ldots,x_q)$ with $x_1$ sufficiently small and
+\begin{equation}\label{states}
+         \left|\frac{x_{i+1}}{Lx_i^\gamma}-1\right|<2(q-i)\delta
+                       \qquad(1\le i<q).
+\end{equation}
+The ratios $x_{i+1}/x_i$ tend uniformly to zero as $x_1\to0$ for fixed $L$. These states form a nonempty open set. Their images under $\sum F(x_i)$ form an open set by \eqref{det} and the inverse function theorem.
+
+Introduce $z$ from $0$ to $(1+\delta)Lx_q^\gamma$, adjusting the initial $t_i(0)=x_i$ to keep $\sum_i F(t_i(z))+F(z)$ fixed. Differentiating and applying Cramer's rule gives
+\begin{equation}\label{cramer}
+ t_i'(z)=-\left(\frac{z}{t_i}\right)^{w-1}
+ \frac{B(t^{(i)})}{B(t)}\prod_{j\ne i}\frac{z-t_j}{t_i-t_j},
+\end{equation}
+where $t^{(i)}$ replaces $t_i$ by $z$. In the box $\abs{t_i-x_i}\le x_q/4$ every ratio in the product is bounded. The determinants after division are uniformly away from zero. The derivatives are therefore bounded, and $z=o(x_q)$ gives $t_i=x_i+o(x_q)$. A first exit is impossible. At a putative earlier endpoint the bounded derivatives give a limit inside the box, where the implicit function theorem extends the solution.
+
+On $[(1-\delta)Lx_q^\gamma,(1+\delta)Lx_q^\gamma]$, \eqref{cramer} has constant nonzero sign for $i=1$. Using $z\ll x_q$, $t_j\sim x_j$ and $\abs{t_1-t_j}\le 2x_1$ gives a sweep length for $t_1$ of at least
+\[
+ cL^w\,\frac{x_q^{w\gamma}\,x_2\cdots x_q}{x_1^{w+q-2}}
+                   \ \ge\ cL^w x_1^2 .
+\]
+Here $c>0$ is independent of $L$ after shrinking the initial domain for each fixed $L$. The last step uses $x_{i+1}\ge x_i^\gamma$ and \eqref{gamma}. For $q=1$ the product is empty. Choose $L$ so that $1/t_1$ sweeps more than four units, hence at least two odd integers.
+
+At either choice output $a=1/t_1$ and retain $(t_2,\ldots,t_q,z)$, or just $z$ for $q=1$. The old ratios have gained $2\delta$ of tolerance. The new last ratio differs from one by at most $\delta+o(1)$. Thus \eqref{states} holds again. The new leading coordinate is less than $x_1/8$, and its negative logarithm differs from $\gamma(-\log x_1)$ by at most $\log(2L)$ for a sufficiently small domain. Summing the resulting geometric error series gives a finite positive limit of $\log a_n/\gamma^n$ if initially $-\log x_1>\log(2L)/(\gamma-1)$. The states shrink to zero, so the identities telescope. The binary choices give continuum many distinct increasing expansions.
+
+
+\newpage
+\head{6\quad A volume estimate for tails}
+Fix $\eta_0\in(0,1/2)$ so small that both analytic factors in Section 4 stay away from zero. For fixed $K\ge q$ and $\eta_0\ge U_1\ge\cdots\ge U_q>0$, set
+\[
+  \mathcal S=\left\{\sum_{i=1}^{K}F(u_i):0\le u_i\le U_{\min(i,q)}\right\}.
+\]
+\hd{Volume lemma.} The $\epsilon$-neighborhood $\mathcal S_\epsilon$ for $0<\epsilon\le1$ satisfies
+\begin{equation}\label{volume}
+ \Vol_q(\mathcal S_\epsilon)\ll_{F,K}
+               \epsilon+\prod_{i=1}^q U_i^{w+q-i}.
+\end{equation}
+\hd{Proof.} For each point of $\mathcal S$, maximize $\sum u_i^{w+q}$ on its compact fiber. At most $q$ distinct values occur among the variables strictly between their endpoints. Indeed, with $q+1$ such distinct values one could increase the last coordinate of the augmented map in Section 4 by varying those variables, keeping the sum of $F$ fixed.
+
+The endpoints contribute a vector $\sum m_i F(U_i)$ with $0\le m_i\le K$ integral. Order the distinct free values as $y_1>\cdots>y_t$, with multiplicities $\ell_i$. At most $i-1$ of the original coordinates could exceed $U_i$, so $y_i\le U_i$. We have covered $\mathcal S$ by a bounded number, depending on $K$, of translated images of
+\[
+          y\longmapsto\sum_{i=1}^t\ell_iF(y_i),
+          \qquad 0\le y_t\le\cdots\le y_1,\qquad y_i\le U_i .
+\]
+When $t=q$, \eqref{det} bounds the absolute Jacobian by $C_{F,K}\prod_{i=1}^q y_i^{w-1+q-i}$. It is nonzero in the interior. Change of variables on countably many local charts, partitioned into disjoint Borel pieces in the domain, bounds the image volume by the integral of the absolute Jacobian. Integration over the larger box gives the product in \eqref{volume}.
+
+The boundary of each such image lies in the image of the polytope boundary by local invertibility. This boundary, or the whole parameter set when $t<q$, lies in bounded pieces of finitely many affine spaces of dimension at most $q-1$. The maps are uniformly Lipschitz for fixed $F,K$. A mesh of size $\epsilon$ therefore covers these images by $O_{F,K}(\epsilon^{1-q})$ balls of radius $O_{F,K}(\epsilon)$. Every point added when thickening a compact image lies within $\epsilon$ of its boundary. Summing the resulting bounds proves \eqref{volume}.\hfill$\square$
+
+\hd{Why the weights matter.} In dimension two with $w=1$ the volume factor is $U_1^2 U_2$. A bound using just the largest denominator scale would lose the smaller factor that gives $\rho_2^2+\rho_2=3$.
+
+\newpage
+\head{7\quad Counting prefixes and controlling gaps}
+We prove the convergence part of the curve lemma. Assume $1/a_1\le\eta_0$. Write $b_i=\lfloor\log_2 a_i\rfloor\ge1$, $P_n=\sum_{i=1}^n b_i$ and
+\[
+      D_n=\sum_{i=1}^q(w+q-i)b_{n+i}.
+\]
+Fix a class in which, for every $j$, the norm of the tail after $j$ terms is at most $B a_j^{-\tau}$ for fixed $B,\tau>0$. For $w\ge2$ this holds with $\tau=w-1$ by distinctness and the integral test. For $w=1$ and fast expansions choose $0<\tau<1$ rational with $\sum a_i^{-(1-\tau)}<\infty$ and use $F(x)=O(x)$. Integer choices of $B$ suffice, so countably many classes cover all expansions in question.
+
+Fix $K\ge q$ so large that $1+K/\tau\le\gamma^{K-q+1}/2$. Write $\ell=K-q+1$ and $Z_n=\min(D_n,\tau b_{n+K})$. For an integer $t\ge1$ all possible tails after $n$ terms with $Z_n\ge t$ have outer volume
+\[
+                     \ll (1+t)^q 2^{-t}.
+\]
+Indeed, truncate after $K$ additional terms, leaving an error of at most $B2^{-t}$. For the first $q$ of them take $U_i=\min(\eta_0,2^{-\min(t,b_{n+i})})$. The weight product in \eqref{volume} is at most $2^{-t}$ since $D_n\ge t$ and every weight is at least one. There are at most $(1+t)^q$ such profiles. Apply \eqref{volume}, enlarging constants for bounded $t$.
+
+For $P_n=p\ge n$ there are at most $(p+1)^n 2^p$ possible prefixes. Each gives a translation of the preceding tail set. Take
+\[
+        t=t(n,p)=\left\lceil p+4(n+q+1)\log_2(2+p)\right\rceil .
+\]
+Since $t+1\ll_q(p+2)^2$, the exceptional outer volumes sum to at most a constant times $\sum_{n\ge1}\sum_{p\ge n}(p+2)^{-2n-2}<\infty$. One may use the finite unions of closed neighborhoods above as measurable covers. Borel--Cantelli gives, for almost every target and simultaneously for all its expansions in this class, eventually
+\begin{equation}\label{ineq}
+       Z_n\le P_n+E_n,\qquad E_n=C_q n\log(2+P_n).
+\end{equation}
+
+Set $c_1=\cdots=c_{q-1}=1$, $c_q=w$, and
+\[
+ Q_n=\sum_{j=1}^q c_j\sum_{i=1}^{j}\gamma^{j-i}P_{n+i-1}.
+\]
+Then \eqref{gamma} gives $Q_{n+1}-\gamma Q_n=\sum_j c_j P_{n+j}-(q+w)P_n=D_n-P_n$.
+
+\newpage
+\head{8\quad Limits and the projected problem}
+Starting where \eqref{ineq} holds, visit indices by the following rule. When $D_n\le P_n+E_n$, move one step. Otherwise $\tau b_{n+K}\le P_n+E_n$, hence
+\[
+      P_{n+K}\le (1+K/\tau)P_n+(K/\tau)E_n
+                     \le \tfrac12\gamma^\ell P_n+(K/\tau)E_n .
+\]
+In this case move $\ell$ steps. Since $n+\ell+q-1=n+K$, positivity of the coefficients in $Q$ gives $Q_{n+\ell}\le\frac12\gamma^\ell Q_n+O(E_n)$.
+
+Strict increase gives $P_n\gg n\log n$, so $E_n=O(P_n)$ by monotonicity of $\log(2+x)/x$. Thus $Q_n$ grows at most exponentially at the visited indices and between them by monotonicity. Consequently $E_n=O(n^2)$. With $R_n=Q_n/\gamma^n$ the next visited index $n'$ satisfies
+\[
+ R_{n'}\le\theta_n R_n+O(n^2\gamma^{-n}),
+ \qquad \theta_n=1\ \text{in the first case},\quad
+ \theta_n=1/2\ \text{in the second}.
+\]
+The positive increments are summable, so the nonnegative sequence at visited indices converges. Infinitely many second cases force limit zero. Then the bounded gaps and monotonicity of $Q_n$ give zero limit between visits as well. In all cases $R_n\to R<\infty$.
+
+The bounded sequence $p_n=P_n/\gamma^n$ satisfies
+\[
+ R_n=\sum_{i=1}^{q}d_i p_{n+i-1},\qquad d_i=\sum_{j=i}^q c_j\gamma^{j-1},
+ \qquad
+ p_n-\sum_{j=1}^q \frac{c_j\gamma^j}{q+w}\,p_{n+j}\longrightarrow0.
+\]
+The last relation follows by differencing $R_n$. Its averaging weights are positive and sum to one. Along a subsequence realizing the limsup of $p_n$, each of the next $q$ terms must tend to that same limsup. Thus the limsup is $R/\sum_i d_i$. The liminf is the same. Subtracting $\gamma^{-1}p_{n-1}$ from $p_n$ proves convergence of $b_n/\gamma^n$, completing the curve lemma and Theorem 1.
+
+\hd{The unrestricted upper bound.} Apply the curve lemma to $G$ from Section 4. Inverse images of null sets under the surjection $s\mapsto(s_j-s_d)_{j<d}$ are null by a linear change of coordinates and Fubini's theorem. For almost every full target, every expansion has a finite limit of $\log a_n/\sigma_d^n$. If this limit were positive the expansion would be fast. At targets also satisfying Theorem 1, the inequality $\rho_d<\sigma_d$ rules this out. This proves the upper bound in Theorem 2.
+
+
+\newpage
+\head{9\quad Prescribing slow convergence}
+We prove the lower assertion of Theorem 2. In target coordinates write $X=s_d$ and $Y=(s_j-s_d)_{j<d}$. A term $1/a=x$ contributes $H(x)=x/(1+h_dx)$ to $X$ and $G(x)$ to $Y$. We use $H(x)\sim x$ and $G(x)=O(x^2)$ as $x\downarrow0$.
+
+Start with $1<X<2$ and $Y$ the image of a state from Section 5 for $G$, chosen in a sufficiently small domain. These targets form a nonempty open set independent of $(\e_n)$. Use $X,Y$ also for the residuals. Write $x$ for the current leading state coordinate. Maintain
+\[
+                           X>100x .
+\]
+An ordinary step outputs an odd denominator as in Section 5, costs at most $3x$ in $X$, and reduces the leading coordinate to less than $x/8$. Thus the displayed ratio exceeds $400$ after any ordinary step. At a cut after one or more such steps, we may perform the following reset.
+
+\hd{Reset.} Take a finite block of consecutive even integers starting arbitrarily far beyond all denominators used so far. Make its contribution to $X$ lie in $[X/3,X/2]$. This is possible by divergence on the evens and the small size of individual terms. Its contribution to $Y$ is bounded in norm by the full tail of a convergent series, hence can be made arbitrarily small. The current state satisfies strict inequalities. By local invertibility in Section 5, the new residual $Y$ therefore has a state as close to the old one as desired. In particular its leading coordinate lies in $(x/2,2x)$. The inequality $X>100x$ is preserved with the updated variables. The output reciprocals at ordinary steps lie between $x/2$ and $2x$ with room to spare. The shrinkage by $1/8$ followed by a factor less than two ensures that the odd denominators remain strictly increasing.
+
+\hd{Stage $k$.} Follow an ordinary continuation until its newest term exceeds every earlier denominator, and at its index $n$ in the sorted union satisfies
+\[
+                             \log a_n> k\e_n\sigma_d^n.
+\]
+Indeed, in an infinite ordinary continuation the normalized logarithms have positive limit in local indexing. Beyond the previous even blocks the shift of index is constant. Record this term, then reset. Later insertions preserve the recorded index. Each stage leaves at most two thirds of its starting $X$, and the states tend to zero. The sums converge absolutely and give the prescribed target after sorting.
+
+At successive odd steps the negative logarithm of the leading coordinate follows the recurrence of Section 5 with an extra error bounded by $\log 2$ from a possible reset. Hence for the $m$-th odd denominator $o_m$ we have $\log o_m=O(\sigma_d^m)$. If $e$ even terms precede $a_n$, then $a_n\le o_{n-e}$. Since $e\to\infty$, this proves the first limit in \eqref{arb}. The recorded terms prove the second. Either odd choice can start each stage, and the odd sequence can be recovered by parity. This gives continuum many expansions.\hfill$\square$
+
+\newpage
+\head{10\quad Verification and sources}
+\hd{Scope.} Proposition 3 concerns two exact rational sums. Theorems 1 and 2 give constructions for every target in their respective open sets. Their upper bounds allow a null exceptional set, which could contain every rational vector. None of those bounds uses a probability distribution on the denominators.
+
+\hd{Verification.} The Lean development treats the two-shift construction of Section 3. It proves the two-choice step, strict increase, injectivity, the two rational sums and the limiting growth. It also covers the open set in Section 3. The analytic and measure-theoretic arguments in Sections 4--9 are written proofs.
+
+The separate program \texttt{checks/branches.py} works with integers and rational numbers. It uses a quadratic equation to find the neighboring integers and checks both successors against residuals recomputed from the original targets. At depth eight it checks all 256 prefixes and 510 transitions. These finite checks illustrate the construction. The infinite assertion follows from the invariant and passage to the limit.
+
+\hd{Materials.} The source of this article, the Lean project, the checks and the commands to reproduce them are at \repo.
+
+\hd{Author statement.} Javi Lopez initiated and directed this research. OpenAI Codex (GPT-6) was used extensively to develop the arguments, search the literature, write the code, formalize and check the construction, and draft the manuscript.
+
+\hd{References and related work.}
+\begingroup\small\setlength{\parskip}{6pt}
+\par\hypertarget{kt}{Vjekoslav Kovač and Terence Tao.}
+\href{https://doi.org/10.1007/s10474-025-01528-0}{On several irrationality problems for Ahmes series}.
+\emph{Acta Mathematica Hungarica} \textbf{175} (2025), 572--608.
+\href{https://arxiv.org/abs/2406.17593}{Preprint}, Theorem 2.8 and Corollary 2.9.
+
+\hypertarget{ep}{Erdős Problem a Day.} \href{https://erdosproblemaday.com/report/265}{Report on Problem 265}, July 2026. See also the \href{https://www.erdosproblems.com/265}{problem statement and historical references} collected by Thomas Bloom.
+
+\hypertarget{cam}{Cam.} \href{https://github.com/LeanMeanBean/Erdos-824/blob/c2aeca50f64f656f125408fd631ccd9a1cf8fd43/erdos265_residual_state.pdf}{A residual-state construction for Erdős problem \#265}. August 2026, Theorem 1 and Remark 1.
+
+\hypertarget{kit}{Kenta Kitamura.} \href{https://github.com/KitaKen1/erdos-265-lean}{Lean formalization of the base-two bound for Erdős problem 265}. 2026.
+
+\hypertarget{sor}{Juan Soriano.} \href{https://github.com/juankysoriano/erdos-265-growth/tree/bad4b9e630407acd3d4a2369767fe920914adb07}{Uniform growth and isolated spikes in Erdős Problem 265}. Note I, Theorems 1 and 2, December 2026.
+
+Prince Anand. \href{https://zenodo.org/records/24889638}{Growth Ceilings for Rational Shifted Ahmes Series}. Zenodo, December 2026. Bibliographic record only. I could not compare the underlying arguments.
+\endgroup
+\end{document}
