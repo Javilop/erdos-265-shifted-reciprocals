@@ -2,6 +2,8 @@
 
 **Javi Lopez · December 2026**
 
+[Reading note · 28 December](REVIEW-5yvyjj.md) · Proof details for Sections 4–9 and a Hausdorff dimension bound for exceptional targets.
+
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean 4 proof of Section 3](formal/Erdos265.lean) · [Public checks](https://github.com/Javilop/erdos-265-shifted-reciprocals/actions/workflows/check.yml) · [Erdős #265](https://www.erdosproblems.com/265)
 
 This is a **partial result** on the growth of a strictly increasing sequence of integers when both reciprocal sums, with denominators $a_n$ and $a_n-1$, are rational. The metric upper bounds below allow a null exceptional set. They do not give an upper bound on all rational pairs.
